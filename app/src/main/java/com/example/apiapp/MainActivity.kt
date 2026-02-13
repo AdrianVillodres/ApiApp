@@ -30,11 +30,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.apiapp.ui.theme.ApiAppTheme
+import com.example.apiapp.viewmodel.HololiveViewModel
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val viewModel = HololiveViewModel()
+        viewModel.getTalent()
         installSplashScreen()
         setContent {
             // Calculem la WindowSizeClass per saber si és COMPACT, MEDIUM o EXPANDED
